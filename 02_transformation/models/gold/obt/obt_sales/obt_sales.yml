@@ -3,6 +3,12 @@ version: 2
 models:
   - name: obt_sales
     description: '{{ doc("obt_sales") }}'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - customer_id
+              - order_date
     columns:
       - name: order_date
         description: '{{ doc("stg_orders_order_date") }}'
@@ -30,6 +36,10 @@ models:
         description: '{{ doc("customer_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
       - name: customer_name
         description: '{{ doc("stg_customer_customer_name") }}'
         policy_tags:

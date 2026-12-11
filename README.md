@@ -140,6 +140,22 @@ The steps below come from `infrastructure/variables.tf`, `transformation.tf`, `w
 
 The committed dbt files are written for the `dev` target (`bronze_dev` in `sources.yml`, `-silver-dev` and `-gold-dev` buckets in `catalogs.yml`). Using another `target` needs changes there, and that path is untested.
 
+## Tests
+
+Each stage with Python code is its own `uv` project, with `pytest` in the `dev` dependency group. The tests run locally and in CI without GCP credentials, BigQuery, Pub/Sub or Cloud Storage.
+
+```bash
+cd 01_ingestion && uv sync --locked && uv run pytest      # or 02_transformation, 03_reporting
+```
+
+| Stage | What is tested |
+|---|---|
+| `01_ingestion/` | The TPC-H generator at scale factor 0.001 in in-memory DuckDB: the eight tables, row counts, one valid JSON payload per row (`data` and `generated_at`), the Faker replacement of `c_name` in `customer`, and the publisher and ingestion flow against a mocked Pub/Sub client. |
+| `02_transformation/` | Static checks on the dbt YAML files: every model has an entry and at least one test, a uniqueness test on its key, and every `relationships` test points to an existing model and column. dbt is not run; the generic tests (`unique`, `not_null`, `relationships`, `dbt_utils.unique_combination_of_columns`) run with `dbt build` in the cloud. |
+| `03_reporting/` | The metric queries over a small in-memory Arrow sample of `obt_sales` (DuckDB), and the HTML rendering of the Jinja2 template, with the GCS upload mocked. |
+
+The GitHub Actions workflow `.github/workflows/tests.yml` runs `uv sync --locked` and `uv run pytest` for each of the three stages on every push and pull request.
+
 ## Repository layout
 
 | Path | Contents |

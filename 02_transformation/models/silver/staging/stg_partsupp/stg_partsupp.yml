@@ -3,15 +3,29 @@ version: 2
 models:
   - name: stg_partsupp
     description: '{{ doc("stg_partsupp") }}'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - part_id
+              - supplier_id
     columns:
       - name: part_id
         description: '{{ doc("part_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_part')
+                field: part_id
       - name: supplier_id
         description: '{{ doc("supplier_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_supplier')
+                field: supplier_id
       - name: available_quantity
         description: '{{ doc("stg_partsupp_available_quantity") }}'
       - name: supply_cost_value

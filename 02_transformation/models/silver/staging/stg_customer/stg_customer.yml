@@ -21,6 +21,10 @@ models:
         description: '{{ doc("nation_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_nation')
+                field: nation_id
       - name: customer_phone
         description: '{{ doc("stg_customer_customer_phone") }}'
       - name: account_balance_value
