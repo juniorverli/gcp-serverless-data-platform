@@ -1,16 +1,8 @@
-
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
 name: 'transformation'
 version: '1.0.0'
 
-# This setting configures which "profile" dbt uses for this project.
 profile: 'transformation'
 
-# These configurations specify where dbt should look for different types of files.
-# The `model-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
@@ -23,12 +15,8 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "dbt_packages"
 
 
-# Configuring models
-# Full documentation: https://docs.getdbt.com/docs/configuring-models
-
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
+# Model defaults: tables, with staging models as views. Full documentation:
+# https://docs.getdbt.com/docs/configuring-models
 models:
   transformation:
     +persist_docs:
@@ -62,5 +50,14 @@ models:
       fact:
         +tags: [fact, fct]
 
+# Policy tags applied to obt_sales columns (see models/gold/obt/obt_sales/obt_sales.yml).
+# Values are full BigQuery policy tag resource names:
+#   projects/<project>/locations/<region>/taxonomies/<taxonomy-id>/policyTags/<tag-id>
+# The values below are fake placeholders so the project parses without configuration;
+# BigQuery rejects them when a model is built. obt_sales.yml reads the environment
+# variables DBT_NAME_POLICY_TAG and DBT_EMAIL_POLICY_TAG first and falls back to these
+# vars (override with `dbt run --vars '{name_policy_tag: ...}'`). On Cloud Run, Terraform
+# sets DBT_NAME_POLICY_TAG from the policy tag it creates (output `name_policy_tag`).
 vars:
-  name_policy_tag: "projects/e2e-data-platform-485223/locations/us-central1/taxonomies/204260337656067717/policyTags/1552967506498991132"
+  name_policy_tag: "projects/your-project-id/locations/your-region/taxonomies/0000000000000000000/policyTags/0000000000000000000"
+  email_policy_tag: "projects/your-project-id/locations/your-region/taxonomies/0000000000000000000/policyTags/1111111111111111111"

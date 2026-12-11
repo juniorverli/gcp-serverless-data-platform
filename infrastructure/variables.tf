@@ -9,6 +9,12 @@ variable "region" {
   default     = "us-central1"
 }
 
+variable "allow_public_invocation" {
+  description = "Grant allUsers the Cloud Run invoker role on the ingestion and reporting functions. Leave false except for short-lived testing: anyone with a function URL can then trigger it."
+  type        = bool
+  default     = false
+}
+
 variable "target" {
   description = "Environment target (dev, staging, prod)"
   type        = string

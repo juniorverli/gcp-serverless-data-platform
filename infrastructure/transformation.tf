@@ -57,6 +57,17 @@ resource "google_cloud_run_v2_job" "transformation" {
           name  = "GCP_PROJECT_ID"
           value = var.project_id
         }
+
+        env {
+          name  = "GCP_REGION"
+          value = var.region
+        }
+
+        # Read by dbt_project.yml (var name_policy_tag).
+        env {
+          name  = "DBT_NAME_POLICY_TAG"
+          value = google_data_catalog_policy_tag.name.name
+        }
       }
     }
   }
