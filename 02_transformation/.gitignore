@@ -11,3 +11,7 @@ __pycache__
 .user.yml
 .venv
 
+
+# Cloud Build logs
+build_log.txt
+*.log
