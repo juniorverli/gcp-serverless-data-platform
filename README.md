@@ -1,4 +1,4 @@
-# GCP Serverless End-to-End Data Platform
+# GCP Serverless Data Platform
 
 A serverless data platform on Google Cloud, defined in Terraform: synthetic TPC-H data goes through Pub/Sub into Cloud Storage and BigQuery, dbt builds bronze, silver and gold layers, and a Python function renders an HTML sales report.
 
