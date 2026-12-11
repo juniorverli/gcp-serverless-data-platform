@@ -3,6 +3,12 @@ version: 2
 models:
   - name: int_sales_metrics
     description: '{{ doc("int_sales_metrics") }}'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - line_number
     columns:
       - name: order_id
         description: '{{ doc("order_id") }}'
@@ -16,6 +22,10 @@ models:
         description: '{{ doc("customer_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customer')
+                field: customer_id
       - name: part_id
         description: '{{ doc("part_id") }}'
       - name: supplier_id

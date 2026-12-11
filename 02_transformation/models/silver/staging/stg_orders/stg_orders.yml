@@ -13,6 +13,10 @@ models:
         description: '{{ doc("customer_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customer')
+                field: customer_id
       - name: order_status_code
         description: '{{ doc("stg_orders_order_status_code") }}'
       - name: total_price_value

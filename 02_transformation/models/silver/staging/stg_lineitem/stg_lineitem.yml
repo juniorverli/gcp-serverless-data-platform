@@ -3,19 +3,37 @@ version: 2
 models:
   - name: stg_lineitem
     description: '{{ doc("stg_lineitem") }}'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - line_number
     columns:
       - name: order_id
         description: '{{ doc("order_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
       - name: part_id
         description: '{{ doc("part_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_part')
+                field: part_id
       - name: supplier_id
         description: '{{ doc("supplier_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_supplier')
+                field: supplier_id
       - name: line_number
         description: '{{ doc("line_number") }}'
         data_tests:

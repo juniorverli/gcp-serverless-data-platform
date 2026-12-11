@@ -13,10 +13,18 @@ models:
         description: '{{ doc("customer_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
       - name: order_date
         description: '{{ doc("stg_orders_order_date") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_calendar')
+                field: created_date
       - name: quantity
         description: '{{ doc("stg_lineitem_quantity") }}'
       - name: tpv_value

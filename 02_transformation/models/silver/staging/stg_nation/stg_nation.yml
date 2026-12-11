@@ -17,6 +17,10 @@ models:
         description: '{{ doc("region_id") }}'
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_region')
+                field: region_id
       - name: nation_comment
         description: '{{ doc("stg_nation_nation_comment") }}'
       - name: loaded_at
