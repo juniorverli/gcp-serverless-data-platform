@@ -2,6 +2,7 @@ import os
 import sys
 from pathlib import Path
 
+
 class Config:
     def __init__(self):
         self.gcp_project_id = os.getenv("GCP_PROJECT_ID")

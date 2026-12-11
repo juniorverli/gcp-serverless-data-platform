@@ -2,6 +2,7 @@ from src.config import Config
 from src.generator import TPCHGenerator
 from src.publisher import PubSubPublisher
 
+
 class TPCHIngestion:
     def __init__(self, config: Config):
         self.config = config

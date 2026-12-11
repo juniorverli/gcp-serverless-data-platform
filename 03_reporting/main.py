@@ -1,20 +1,23 @@
+from datetime import datetime
+
 import duckdb
 import functions_framework
 from flask import Request
-from datetime import datetime
+
 from src.config import Config
-from src.query import get_sales_data
 from src.metrics import (
     compute_kpis,
-    compute_revenue_by_year,
     compute_revenue_by_month,
-    compute_revenue_by_region,
     compute_revenue_by_nation,
-    compute_top_customers_by_revenue,
-    compute_top_customers_by_quantity,
+    compute_revenue_by_region,
     compute_revenue_by_segment,
+    compute_revenue_by_year,
+    compute_top_customers_by_quantity,
+    compute_top_customers_by_revenue,
 )
+from src.query import get_sales_data
 from src.renderer import render_report, save_report
+
 
 def _build_report() -> str:
     config = Config()

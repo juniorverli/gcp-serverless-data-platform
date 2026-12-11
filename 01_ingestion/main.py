@@ -1,7 +1,9 @@
 import functions_framework
 from flask import Request
+
 from src.config import Config
 from src.ingestion import TPCHIngestion
+
 
 @functions_framework.http
 def handler(request: Request) -> tuple[str, int]:

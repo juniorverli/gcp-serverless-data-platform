@@ -1,7 +1,7 @@
 [project]
-name = "02-transformation"
+name = "gcp-serverless-data-platform-transformation"
 version = "0.1.0"
-description = "Add your description here"
+description = "dbt project for the GCP serverless data platform (BigQuery, Iceberg on BigLake)"
 readme = "README.md"
 requires-python = "==3.12.12"
 dependencies = [
@@ -15,9 +15,17 @@ package = false
 
 [dependency-groups]
 dev = [
+    "ruff>=0.15.0",
     "pytest>=9.2.0",
     "pyyaml>=6.0.3",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

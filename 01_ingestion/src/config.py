@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from typing import Iterator
 
+
 class Constants:
     MessageStream = Iterator[bytes]
     QUERIES_DIR = Path(__file__).parent / "queries"

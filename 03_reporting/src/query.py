@@ -1,6 +1,8 @@
 import pyarrow as pa
 from google.cloud import bigquery
+
 from src.config import Config
+
 
 def get_sales_data(config: Config) -> pa.Table:
     client = bigquery.Client(project=config.gcp_project_id)
