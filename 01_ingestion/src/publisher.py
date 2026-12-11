@@ -1,5 +1,7 @@
 from google.cloud import pubsub_v1
+
 from src.config import Config, Constants
+
 
 class PubSubPublisher:
     def __init__(self, config: Config):

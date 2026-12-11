@@ -1,7 +1,8 @@
-import random
 import duckdb
 from faker import Faker
+
 from src.config import Config, Constants
+
 
 class FakeDataFactory:
     faker = Faker()

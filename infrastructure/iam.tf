@@ -107,9 +107,11 @@ resource "google_project_iam_member" "cloudbuild_agent_artifact_registry" {
 
   depends_on = [google_project_service.cloudbuild]
 }
-# Cloud Function Invoker - Allow unauthenticated invocations (for testing in dev)
+# Cloud Function Invoker - unauthenticated invocations, opt-in only.
+# Off by default (var.allow_public_invocation = false). The ingestion workflow
+# calls the functions with its own service account, so it does not need this.
 resource "google_cloud_run_service_iam_member" "invoker" {
-  for_each = var.target == "dev" ? toset(var.tpch_tables) : []
+  for_each = var.allow_public_invocation ? toset(var.tpch_tables) : toset([])
 
   project  = var.project_id
   location = var.region

@@ -1,6 +1,8 @@
-from jinja2 import Environment, FileSystemLoader
 from google.cloud import storage
+from jinja2 import Environment, FileSystemLoader
+
 from src.config import Config
+
 
 def render_report(config: Config, report_data: dict) -> str:
     env = Environment(loader=FileSystemLoader(config.template_dir))

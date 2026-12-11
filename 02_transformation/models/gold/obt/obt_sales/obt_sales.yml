@@ -43,12 +43,12 @@ models:
       - name: customer_name
         description: '{{ doc("stg_customer_customer_name") }}'
         policy_tags:
-          - '{{ var("name_policy_tag") }}'
+          - '{{ env_var("DBT_NAME_POLICY_TAG", var("name_policy_tag")) }}'
 
       - name: customer_email_address
         description: '{{ doc("stg_customer_customer_email_address") }}'
         policy_tags:
-          - '{{ var("email_policy_tag") }}'
+          - '{{ env_var("DBT_EMAIL_POLICY_TAG", var("email_policy_tag")) }}'
       - name: customer_address
         description: '{{ doc("stg_customer_customer_address") }}'
       - name: customer_nation_name

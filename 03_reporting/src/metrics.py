@@ -1,5 +1,6 @@
 import duckdb
 
+
 def _fetch_dicts(rel: duckdb.DuckDBPyRelation) -> list[dict]:
     columns = [desc[0] for desc in rel.description]
     return [dict(zip(columns, row)) for row in rel.fetchall()]

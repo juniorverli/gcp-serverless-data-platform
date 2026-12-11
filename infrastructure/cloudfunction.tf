@@ -111,6 +111,7 @@ resource "google_cloudfunctions2_function" "reporting" {
 
     environment_variables = {
       GCP_PROJECT_ID    = var.project_id
+      TARGET            = var.target
       BQ_GOLD_DATASET   = "gold_${var.target}"
       GCS_REPORT_BUCKET = google_storage_bucket.reporting.name
     }
@@ -131,8 +132,9 @@ resource "google_cloudfunctions2_function" "reporting" {
   ]
 }
 
+# Unauthenticated access to the reporting function, opt-in only (see iam.tf).
 resource "google_cloud_run_service_iam_member" "reporting_invoker" {
-  count = var.target == "dev" ? 1 : 0
+  count = var.allow_public_invocation ? 1 : 0
 
   project  = var.project_id
   location = var.region

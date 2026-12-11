@@ -81,10 +81,10 @@ resource "google_workflows_workflow" "transformation_master" {
   service_account = google_service_account.workflow.id
 
   source_contents = templatefile("${path.module}/../04_orchestration/transformation-master.yaml", {
-    project_id               = var.project_id
-    region                   = var.region
-    ingestion_workflow_name  = google_workflows_workflow.ingestion.name
-    transformation_job_name  = google_cloud_run_v2_job.transformation.name
+    project_id              = var.project_id
+    region                  = var.region
+    ingestion_workflow_name = google_workflows_workflow.ingestion.name
+    transformation_job_name = google_cloud_run_v2_job.transformation.name
   })
 
   depends_on = [

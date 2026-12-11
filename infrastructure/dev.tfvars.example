@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your own values.
+# Only project_id is required; the rest show the defaults.
+
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+target     = "dev"
+
+# Opt-in, default false. When true, allUsers can invoke the ingestion and
+# reporting functions. Use only for short-lived testing.
+allow_public_invocation = false

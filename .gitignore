@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local configuration and credentials
+.env
+*.env
+service-account*.json
+application_default_credentials.json
+
+# Generated output
+03_reporting/output/
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
